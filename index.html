@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>快递面单生成器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel no-print">
+        <h1>快递面单生成器</h1>
+        <p>面单尺寸固定为 76mm × 130mm，支持随机生成信息并直接打印。</p>
+
+        <div class="grid">
+          <label>
+            收件人姓名
+            <input id="receiverName" placeholder="例如：张三" />
+          </label>
+          <label>
+            收件人电话
+            <input id="receiverPhone" placeholder="例如：13800138000" />
+          </label>
+          <label class="full">
+            收件人地址
+            <input id="receiverAddress" placeholder="例如：江苏省南京市鼓楼区xx路xx号" />
+          </label>
+
+          <label>
+            寄件人姓名
+            <input id="senderName" placeholder="例如：李四" />
+          </label>
+          <label>
+            寄件人电话
+            <input id="senderPhone" placeholder="例如：13900139000" />
+          </label>
+          <label class="full">
+            寄件人地址
+            <input id="senderAddress" placeholder="例如：浙江省杭州市西湖区xx路xx号" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="randomBtn" type="button">随机生成信息</button>
+          <button id="generateBtn" type="button">生成面单</button>
+          <button id="printBtn" type="button">打印面单</button>
+        </div>
+      </section>
+
+      <section class="label-wrap">
+        <article id="label" class="label" aria-label="快递面单预览">
+          <header class="label-header">
+            <div id="timestamp" class="timestamp"></div>
+            <div class="service">普通<br />快递</div>
+          </header>
+
+          <section class="barcode-main">
+            <div id="mainBarcode" class="barcode-svg"></div>
+            <div id="waybillNo" class="waybill-no"></div>
+          </section>
+
+          <section class="routing-row">
+            <div class="route-left"><span class="badge">集</span><span id="routeLeft"></span></div>
+            <div id="routeRight" class="route-right"></div>
+          </section>
+
+          <section class="privacy-row">
+            <span class="privacy-tag">✔ 隐私号码</span>
+            <span id="privacyNo" class="privacy-no"></span>
+          </section>
+
+          <section class="receiver-row">
+            <div class="recv-mark">收</div>
+            <div>
+              <div class="name-line">
+                <span id="receiverNameOut"></span>
+                <span id="receiverPhoneOut"></span>
+              </div>
+              <div id="receiverAddressOut"></div>
+            </div>
+          </section>
+
+          <section class="sender-row">
+            <div class="sender-mark">寄</div>
+            <div>
+              <div class="name-line">
+                <span id="senderNameOut"></span>
+                <span id="senderPhoneOut"></span>
+              </div>
+              <div id="senderAddressOut"></div>
+            </div>
+          </section>
+
+          <section class="bottom-code-row">
+            <div id="sortCode" class="sort-code"></div>
+            <div class="mini-barcode-box">
+              <div id="miniBarcode" class="barcode-svg mini"></div>
+              <div id="miniNo" class="mini-no"></div>
+            </div>
+          </section>
+
+          <footer class="promo">
+            <div class="promo-left">先别拆</div>
+            <div class="promo-mid">扫码<br />必得<strong>8</strong>元</div>
+            <div class="promo-right">
+              <div id="qrCode" class="qr"></div>
+            </div>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
